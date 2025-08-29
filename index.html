@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Portal - Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Education Portal</h2>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <h1 class="hero-title">Welcome to Education Portal</h1>
+                <p class="hero-subtitle">Your gateway to personalized learning experiences</p>
+                
+                <div class="user-types">
+                    <div class="user-card">
+                        <div class="card-icon">👨‍💼</div>
+                        <h3>Admin</h3>
+                        <p>Manage the entire educational system</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-primary" onclick="showLoginForm('admin')">Login</button>
+                            <button class="btn btn-secondary" onclick="showSignupForm('admin')">Sign Up</button>
+                        </div>
+                    </div>
+                    
+                    <div class="user-card">
+                        <div class="card-icon">👨‍🏫</div>
+                        <h3>Teacher</h3>
+                        <p>Create and manage courses and students</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-primary" onclick="showLoginForm('teacher')">Login</button>
+                            <button class="btn btn-secondary" onclick="showSignupForm('teacher')">Sign Up</button>
+                        </div>
+                    </div>
+                    
+                    <div class="user-card">
+                        <div class="card-icon">👨‍🎓</div>
+                        <h3>Student</h3>
+                        <p>Access courses and track your progress</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-primary" onclick="showLoginForm('student')">Login</button>
+                            <button class="btn btn-secondary" onclick="showSignupForm('student')">Sign Up</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About Our Platform</h2>
+                <p>Our education portal provides a comprehensive learning management system for educational institutions. With role-based access control, we ensure that administrators, teachers, and students have access to the tools and information they need.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="loginTitle">Login</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <input type="hidden" id="loginUserType" name="userType">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="signupTitle">Sign Up</h2>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <input type="hidden" id="signupUserType" name="userType">
+                <div class="form-group">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password:</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Education Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
